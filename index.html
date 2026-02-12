@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Will you be my Valentine?</title>
+<style>
+  body {
+    background: #fff0f6;
+    font-family: 'Arial', sans-serif;
+    text-align: center;
+    padding-top: 80px;
+    user-select: none;
+  }
+  h1 {
+    color: #cc0066;
+    font-size: 3em;
+    margin-bottom: 20px;
+  }
+  button {
+    font-size: 1.5em;
+    padding: 15px 35px;
+    margin: 0 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: white;
+    transition: transform 0.2s ease;
+    position: relative;
+  }
+  #yes {
+    background: #e91e63;
+    box-shadow: 0 5px 15px rgba(233, 30, 99, 0.5);
+  }
+  #no {
+    background: #9e9e9e;
+    box-shadow: 0 5px 15px rgba(158, 158, 158, 0.5);
+  }
+  /* ورود وقلوب */
+  .flower, .heart {
+    position: fixed;
+    pointer-events: none;
+    font-size: 24px;
+    animation: floatUp 4s linear forwards;
+  }
+  @keyframes floatUp {
+    0% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-150px) scale(1.5);
+    }
+  }
+</style>
+</head>
+<body>
+
+<h1>Will you be my Valentine?</h1>
+<button id="yes">Yes ❤️</button>
+<button id="no">No 💔</button>
+
+<script>
+  const noBtn = document.getElementById('no');
+  const yesBtn = document.getElementById('yes');
+
+  // نحرك زر NO ونتفادى الضغط عليه
+  noBtn.addEventListener('mouseenter', () => {
+    const windowWidth = window.innerWidth;
+    const windowHeight = window.innerHeight;
+    const randomX = Math.floor(Math.random() * (windowWidth - noBtn.offsetWidth));
+    const randomY = Math.floor(Math.random() * (windowHeight - noBtn.offsetHeight));
+    noBtn.style.position = 'absolute';
+    noBtn.style.left = randomX + 'px';
+    noBtn.style.top = randomY + 'px';
+  });
+
+  // فنكشن لإظهار ورود وقلوب
+  function createFlyingSymbol(symbol, color) {
+    const el = document.createElement('div');
+    el.textContent = symbol;
+    el.className = symbol === '🌹' ? 'flower' : 'heart';
+    el.style.left = Math.random() * window.innerWidth + 'px';
+    el.style.color = color;
+    document.body.appendChild(el);
+    setTimeout(() => { el.remove(); }, 4000);
+  }
+
+  // عند الضغط على YES
+  yesBtn.addEventListener('click', () => {
+    for (let i = 0; i < 15; i++) {
+      setTimeout(() => {
+        createFlyingSymbol('🌹', '#e91e63'); 
+        createFlyingSymbol('❤️', '#ff4d6d');
+      }, i * 200);
+    }
+    alert('شكراً يا حبيبة القلب! 💖');
+  });
+</script>
+
+</body>
+</html>
